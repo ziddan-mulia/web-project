@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#f9e8ed"><title>Our Little Love Story ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e99ab2;--deep:#a94f70;--paper:#fffaf5;--ink:#704957;--muted:#a77b89;--bg:#f9e8ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 15%,#fff8f4 0,transparent 32%),radial-gradient(circle at 85% 80%,#f4cbd8 0,transparent 35%),var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+button{font:inherit}.petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.petal{position:absolute;bottom:-35px;color:#d981a0;opacity:.45;animation:floatUp linear infinite}@keyframes floatUp{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+.wrap{width:min(100% - 32px,760px);margin:auto;position:relative;z-index:1;padding:38px 0 70px;text-align:center}.eyebrow{color:var(--deep);letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;font-weight:700}
+h1,h2{font-family:"Playfair Display",serif;font-weight:500}h1{font-size:clamp(2.1rem,8vw,3.5rem);margin:12px 0 8px;color:#9f4d6d}h2{color:var(--deep);font-size:clamp(1.8rem,6vw,2.5rem);margin:8px 0 18px}
+.subtitle{color:var(--muted);line-height:1.8;margin:0 auto;max-width:390px;font-size:.95rem}.stage{margin:32px auto 18px;width:min(100%,370px);min-height:245px;display:grid;place-items:center;perspective:1000px}
+.envelope{position:relative;width:min(84vw,330px);height:205px;cursor:pointer;background:#eaa0b7;border-radius:8px;box-shadow:0 18px 40px #a94f7025;transition:transform .35s}.envelope:hover{transform:translateY(-5px)}
+.env-back{position:absolute;inset:0;background:#df88a5;border-radius:8px}.letter{position:absolute;left:8%;width:84%;height:78%;top:9%;background:var(--paper);border-radius:5px;padding:18px 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:transform 1s cubic-bezier(.2,.8,.2,1),z-index .1s;box-shadow:0 3px 10px #74384b15}
+.letter span{font-family:"Playfair Display",serif;font-style:italic;color:var(--deep);font-size:1.2rem}.letter small{color:var(--muted);margin-top:8px}
+.flap{position:absolute;top:0;left:0;width:0;height:0;border-left:min(42vw,165px) solid transparent;border-right:min(42vw,165px) solid transparent;border-top:118px solid #f3b5c6;transform-origin:top;transition:transform .75s;z-index:4}
+.pocket{position:absolute;inset:0;z-index:3;background:#e99ab2;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 8px 8px}
+.seal{position:absolute;z-index:5;left:50%;top:55%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#b95779;color:white;display:grid;place-items:center;font-size:1.35rem;transition:.3s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}.envelope.open .letter{transform:translateY(-125px);z-index:5;transition-delay:.35s}.envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.hint{color:var(--muted);font-size:.8rem;margin-top:8px}.btn{border:0;border-radius:999px;padding:13px 23px;color:white;background:linear-gradient(135deg,#d77999,#b95779);cursor:pointer;box-shadow:0 8px 20px #b9577930;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+.btn.secondary{background:#fff8f5;color:var(--deep);border:1px solid #efc5d2;box-shadow:none}.hidden{display:none!important}.section{margin:48px 0 0;animation:appear .8s ease both}@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.paper{background:#fffaf6ed;border:1px solid #f1d6de;border-radius:18px;padding:clamp(24px,6vw,40px);box-shadow:0 18px 50px #a94f701c;text-align:left}.paper p{line-height:1.9;font-size:.95rem;color:#795665}.sign{text-align:right;font-family:"Playfair Display",serif;font-style:italic;color:var(--deep);font-size:1.2rem;margin-top:24px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.photo{margin:0;background:#fffdf9;padding:8px 8px 17px;box-shadow:0 8px 22px #8f53621b;transform:rotate(var(--tilt));transition:transform .25s}.photo:hover{transform:rotate(0) translateY(-4px)}.photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}.photo figcaption{font-family:"Playfair Display",serif;color:#986077;font-style:italic;font-size:.9rem;padding-top:10px}
+.gallery-note{color:var(--muted);font-size:.84rem;line-height:1.7}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}.footer{color:#b08091;font-size:.72rem;margin-top:34px}
+.music{position:fixed;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:999px;background:#fffaf2ed;border:1px solid #efd1dc;box-shadow:0 5px 20px #87445b20;color:var(--deep);font-size:.78rem}.music button{border:0;background:#d77999;color:white;width:34px;height:34px;border-radius:50%;cursor:pointer}
+@media(max-width:420px){.gallery{gap:9px}.photo{padding:6px 6px 13px}.photo figcaption{font-size:.78rem}.stage{min-height:220px}.envelope{height:180px}.flap{border-top-width:105px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* RESPONSIVE UNTUK SEMUA UKURAN LAYAR */
+
+/* HP */
+@media screen and (max-width: 600px) {
+    .wrap {
+        width: 92%;
+        padding: 25px 0;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .stage {
+        width: 100%;
+        min-height: 220px;
+    }
+
+    .envelope {
+        width: 85%;
+        max-width: 330px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .photo img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+
+    .paper {
+        padding: 22px 18px;
+    }
+
+    .music {
+        right: 10px;
+        bottom: 10px;
+    }
+}
+
+/* HP LAYAR KECIL */
+@media screen and (max-width: 380px) {
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    .gallery {
+        gap: 7px;
+    }
+
+    .photo {
+        padding: 5px 5px 12px;
+    }
+
+    .photo figcaption {
+        font-size: 11px;
+    }
+
+    .btn {
+        padding: 11px 17px;
+        font-size: 13px;
+    }
+}
+
+/* TABLET DAN LAPTOP */
+@media screen and (min-width: 768px) {
+    .wrap {
+        max-width: 760px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+
+/* LOVE QUESTION */
+.question-box {
+    margin: 35px auto;
+    padding: 25px 15px;
+    background: #fffaf6;
+    border: 1px solid #f1d6de;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.question-buttons {
+    position: relative;
+    height: 110px;
+    max-width: 330px;
+    margin: 20px auto 0;
+}
+
+.answer-btn {
+    position: absolute;
+    top: 25px;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.yes-btn {
+    left: 55%;
+    background: #a9d9b0;
+    color: #326b42;
+}
+
+
+.no-btn {
+    position: absolute;
+    left: 5%;
+    top: 25px;
+    background: #ed79ae;
+    color: white;
+    z-index: 2;
+}
+
+
+</style></head><body>
+<div class="petals" id="petals"></div><audio id="song" src="assets/our-song.mp3" preload="metadata" loop></audio>
+<div class="music"><span id="musicLabel"> song ♡</span><button id="musicBtn" aria-label="Putar musik">▶</button></div>
+<main class="wrap">
+<section id="opening"><div class="eyebrow">A little something, just for you</div><h1>For My Favorite Person ♡</h1>
+<p class="subtitle">Ada sesuatu yang ingin aku sampaikan, ayangg. Aku simpan semuanya dalam surat kecil ini.</p>
+<div class="stage"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka amplop">
+<div class="env-back"></div><div class="letter"><span>To my ayaaaang</span><small>with all my love ♡</small></div><div class="flap"></div><div class="pocket"></div><div class="seal">♥</div></div></div>
+<p class="hint" id="hint">Ketuk amplopnya pelan-pelan ♡</p><button class="btn" id="openBtn">OPEN MY LETTER 💌</button></section>
+<section id="story" class="section hidden"><div class="eyebrow">A letter from my heart</div><article class="paper">
+<div style="text-align:center;color:#c97894;font-size:1.4rem">♡ ✦ ♡</div><h2 style="text-align:center">Untuk Ayangg</h2>
+<p>Hai, sayangku.</p><p>Aku mungkin nggak selalu pandai merangkai kata, tapi ada satu hal yang ingin selalu aku pastikan: aku bersyukur bisa mengenal dan menjalani cerita ini bersamamu.</p>
+<p>Terima kasih untuk setiap tawa, cerita, waktu, dan hal-hal kecil yang mungkin terlihat sederhana, tapi berarti banyak buat aku. aku benar-benar mohon maaf jika di perjalnan kita ini aku banyak salah sama kamuu, Semoga kita terus belajar memahami, menjaga, dan memilih satu sama lain.</p>
+<p>Ini memang cuma surat kecil di sebuah website, tapi setiap bagiannya aku buat dengan sepenuh hati. Happy anniversary, ayangg. Semoga masih banyak cerita indah yang bisa kita tulis bersama. ♡</p>
+<div class="sign">With love, always ♡</div></article>
+<div class="question-box">
+    <h2 id="loveQuestion">
+        Kamu sayang aku gaa? 🥺
+    </h2>
+
+    <p id="loveSubtitle">
+        Jawab yang jujur kamu wkwkwk
+    </p>
+
+    <div class="question-buttons" id="questionArea">
+        <button class="answer-btn no-btn" id="noBtn">
+            ENGGAK 😝
+        </button>
+
+        <button class="answer-btn yes-btn" id="yesBtn">
+            IYAAA ❤️
+        </button>
+    </div>
+</div>
+ <div class="actions"><button class="btn" id="toGallery">Lihat kenangan kita ♡</button></div></section>
+<section id="memories" class="section hidden"><div class="eyebrow">Little moments, big memories</div><h2>Our Memories ♡</h2>
+<p class="gallery-note">Dari foto-foto awal sampai yang terbaru. Beberapa kecil dari cerita kita.</p><div class="gallery">
+<figure class="photo" style="--tilt:-2deg"><img src="assets/memory-01.jpg" alt="Kenangan bersama 1" loading="lazy"><figcaption>One of our first memories ♡</figcaption></figure>
+<figure class="photo" style="--tilt:2deg"><img src="assets/memory-02.jpg" alt="Kenangan bersama 2" loading="lazy"><figcaption>A day to remember</figcaption></figure>
+<figure class="photo" style="--tilt:1.5deg"><img src="assets/memory-03.jpg" alt="Kenangan bersama 3" loading="lazy"><figcaption>Just us being us</figcaption></figure>
+<figure class="photo" style="--tilt:-1.5deg"><img src="assets/memory-04.jpg" alt="Kenangan bersama 4" loading="lazy"><figcaption>My favorite person</figcaption></figure>
+<figure class="photo" style="--tilt:-2deg"><img src="assets/First_i_come_at_your_home.jpeg" alt="Kenangan bersama 4" loading="lazy"><figcaption>First "Ngapel"</figcaption></figure>
+<figure class="photo" style="--tilt:2deg"><img src="assets/memory-05.jpg" alt="Kenangan bersama 5" loading="lazy"><figcaption>steak in plane</figcaption></figure>
+<figure class="photo" style="--tilt:-1.5deg"><img src="assets/memory-06.jpg" alt="Kenangan bersama 6" loading="lazy"><figcaption>Another little adventure</figcaption></figure>
+<figure class="photo" style="--tilt:1.5deg"><img src="assets/Independence_Day.jpeg" alt="Kenangan bersama 6" loading="lazy"><figcaption>Independence day</figcaption></figure>
+<figure class="photo" style="--tilt:-2deg"><img src="assets/memory-09.jpg " alt="Kenangan bersama 7" loading="lazy"><figcaption>My happy place</figcaption></figure>
+<figure class="photo" style="--tilt:2deg"><img src="assets/Bowling_time.jpeg" alt="Kenangan bersama 8" loading="lazy"><figcaption>Bowling time</figcaption></figure>
+<figure class="photo" style="--tilt:-1deg"><img src="assets/At_Taman_mini.jpeg" alt="Kenangan bersama 8" loading="lazy"><figcaption>At taman mini</figcaption></figure>
+<figure class="photo" style="--tilt:1deg"><img src="assets/memory-08.jpg" alt="Kenangan bersama 8" loading="lazy"><figcaption>Little silly moments</figcaption></figure>
+<figure class="photo" style="--tilt:-2deg"><img src="assets/memory-07.jpg" alt="Kenangan bersama 9" loading="lazy"><figcaption>Still making memories</figcaption></figure>
+<figure class="photo" style="--tilt:2deg"><img src="assets/memory-10.jpg" alt="Kenangan bersama 10" loading="lazy"><figcaption>And our story goes on ♡</figcaption></figure>
+</div><div class="actions"><button class="btn secondary" id="backStory">Kembali ke surat</button></div></section>
+<p class="footer">made with love, just for you ♡</p></main>
+<script>
+const $=id=>document.getElementById(id),envelope=$('envelope'),opening=$('opening'),story=$('story'),memories=$('memories'),song=$('song');let musicStarted=false;
+function startMusic(){if(!musicStarted){song.volume=.48;song.play().then(()=>{musicStarted=true;$('musicBtn').textContent='Ⅱ';$('musicLabel').textContent='Now playing ♡'}).catch(()=>{$('musicLabel').textContent='Tap ▶ for music'});}}
+function openLetter(){if(envelope.classList.contains('open'))return;envelope.classList.add('open');$('hint').textContent='Surat kecil ini untuk kamu... ♡';$('openBtn').textContent='READ MY LETTER ♡';startMusic();}
+function showStory(){opening.classList.add('hidden');story.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+envelope.addEventListener('click',openLetter);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+$('openBtn').addEventListener('click',()=>{if(!envelope.classList.contains('open'))openLetter();else showStory();});
+$('toGallery').addEventListener('click',()=>{story.classList.add('hidden');memories.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+$('backStory').addEventListener('click',()=>{memories.classList.add('hidden');story.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+$('musicBtn').addEventListener('click',()=>{if(song.paused){song.play().then(()=>{$('musicBtn').textContent='Ⅱ';$('musicLabel').textContent='Now playing ♡'}).catch(()=>{});}else{song.pause();$('musicBtn').textContent='▶';$('musicLabel').textContent='song ♡';}});
+for(let i=0;i<18;i++){const p=document.createElement('span');p.className='petal';p.textContent=['♡','✦','♥'][i%3];p.style.left=Math.random()*100+'%';p.style.animationDuration=(9+Math.random()*12)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.fontSize=(12+Math.random()*14)+'px';$('petals').appendChild(p);}
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const questionArea = document.getElementById("questionArea");
+
+
+
+let escapeCount = 0;
+
+
+function runAway() {
+    const area = document.querySelector(".question-buttons");
+    const rectArea = area.getBoundingClientRect();
+
+    const btnRect = noBtn.getBoundingClientRect();
+
+    // Posisi awal relatif terhadap kotak pertanyaan
+    const oldX = btnRect.left - rectArea.left;
+    const oldY = btnRect.top - rectArea.top;
+
+    // Batas pergerakan tombol
+    const padding = 8;
+    const maxX = area.clientWidth - noBtn.offsetWidth - padding;
+    const maxY = area.clientHeight - noBtn.offsetHeight - padding;
+
+    let x, y;
+    let attempts = 0;
+
+    // Posisi mouse relatif terhadap kotak pertanyaan
+    const localMouseX = mouseX - rectArea.left;
+    const localMouseY = mouseY - rectArea.top;
+
+    do {
+        x = padding + Math.random() * Math.max(0, maxX - padding);
+        y = padding + Math.random() * Math.max(0, maxY - padding);
+
+        attempts++;
+
+    } while (
+        attempts < 100 &&
+        (
+            Math.hypot(x - oldX, y - oldY) < 80 ||
+            Math.hypot(
+                x + noBtn.offsetWidth / 2 - localMouseX,
+                y + noBtn.offsetHeight / 2 - localMouseY
+            ) < 100
+        )
+    );
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    escapeCount++;
+}
+
+
+let mouseX = -1000;
+let mouseY = -1000;
+
+// Deteksi kursor di seluruh layar
+document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    const rect = noBtn.getBoundingClientRect();
+
+    const distance = Math.hypot(
+        mouseX - (rect.left + rect.width / 2),
+        mouseY - (rect.top + rect.height / 2)
+    );
+
+    if (distance < 60) {
+        runAway();
+    }
+});
+
+// Deteksi sentuhan HP
+noBtn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    runAway();
+});
+
+// Jangan sampai tombol tertangkap dengan klik
+noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    runAway();
+});
+
+
+// Kalau berhasil klik IYAAA
+yesBtn.addEventListener("click", () => {
+    document.getElementById("loveQuestion").textContent =
+        "AKU JUGA SAYANG KAMU! ❤️🥰";
+
+    document.getElementById("loveSubtitle").textContent =
+        "Hehehe, makasih sudah memilih aku, ayangg ♡";
+
+    noBtn.style.display = "none";
+    yesBtn.textContent = "LOVE YOU! ❤️";
+});
+
+</script></body></html>
